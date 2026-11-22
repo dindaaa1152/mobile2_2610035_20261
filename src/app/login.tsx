@@ -1,9 +1,10 @@
+import { loginApi, saveAuthSession } from "@/services/authService";
 import { authStyles } from "@/styles/authStyles";
-import { findRegisteredAccount } from "@/utils/auth";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -19,18 +20,13 @@ export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [focusedField, setFocusedField] = useState<"email" | "password" | null>(
     null,
   );
 
-  const clearCredentials = () => {
-    setEmail("");
-    setPassword("");
-  };
-
   const handleLogin = async () => {
     if (!email.trim() || !password.trim()) {
-      clearCredentials();
       Alert.alert(
         "Input Belum Lengkap",
         "Silakan masukkan email dan password Anda.",
@@ -38,31 +34,23 @@ export default function LoginScreen() {
       return;
     }
 
+    setLoading(true);
     try {
-      const account = await findRegisteredAccount(email);
-
-      if (!account) {
-        clearCredentials();
-        Alert.alert("Login Gagal", "Email belum terdaftar.");
-        return;
-      }
-
-      if (password !== account.password) {
-        clearCredentials();
-        Alert.alert("Login Gagal", "Password yang Anda masukkan salah.");
-        return;
-      }
-
-      router.replace({
-        pathname: "/(tabs)/home" as any,
-        params: { email: account.email },
+      const result = await loginApi({
+        email: email.trim(),
+        password,
       });
+
+      await saveAuthSession(result.user, result.token);
+      router.replace("/home");
     } catch (error) {
-      console.error("Gagal memeriksa akun:", error);
-      Alert.alert(
-        "Login Gagal",
-        "Data akun tidak dapat dibaca. Silakan coba lagi.",
-      );
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat masuk ke akun.";
+      Alert.alert("Login Gagal", message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -77,24 +65,19 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Header Hero Modern Terang */}
           <View style={authStyles.headerArea}>
             <View style={authStyles.logoBadge}>
               <Ionicons name="shield-checkmark" size={30} color="#2563EB" />
             </View>
-
             <Text style={authStyles.title}>Selamat Datang</Text>
-
             <Text style={authStyles.subtitle}>
-              Masuk ke akun Anda untuk mengakses portal praktikum Mobile 2
+              Masuk ke akun Anda untuk melanjutkan
             </Text>
           </View>
 
-          {/* Kartu Formulir Putih Modern */}
           <View style={authStyles.card}>
             <View style={authStyles.formGroup}>
               <Text style={authStyles.label}>Alamat Email</Text>
-
               <View
                 style={[
                   authStyles.inputWrapper,
@@ -107,13 +90,13 @@ export default function LoginScreen() {
                   color={focusedField === "email" ? "#2563EB" : "#64748B"}
                   style={authStyles.inputIcon}
                 />
-
                 <TextInput
                   style={authStyles.input}
-                  placeholder="nama@kampus.ac.id"
+                  placeholder="Masukkan email Anda"
                   placeholderTextColor="#94A3B8"
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  editable={!loading}
                   value={email}
                   onChangeText={setEmail}
                   onFocus={() => setFocusedField("email")}
@@ -124,7 +107,6 @@ export default function LoginScreen() {
 
             <View style={authStyles.formGroup}>
               <Text style={authStyles.label}>Kata Sandi</Text>
-
               <View
                 style={[
                   authStyles.inputWrapper,
@@ -137,19 +119,18 @@ export default function LoginScreen() {
                   color={focusedField === "password" ? "#2563EB" : "#64748B"}
                   style={authStyles.inputIcon}
                 />
-
                 <TextInput
                   style={authStyles.input}
                   placeholder="Masukkan kata sandi"
                   placeholderTextColor="#94A3B8"
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
+                  editable={!loading}
                   value={password}
                   onChangeText={setPassword}
                   onFocus={() => setFocusedField("password")}
                   onBlur={() => setFocusedField(null)}
                 />
-
                 <TouchableOpacity
                   style={authStyles.eyeButton}
                   onPress={() => setShowPassword(!showPassword)}
@@ -164,12 +145,22 @@ export default function LoginScreen() {
             </View>
 
             <TouchableOpacity
-              style={authStyles.primaryButton}
+              style={[
+                authStyles.primaryButton,
+                loading && authStyles.primaryButtonDisabled,
+              ]}
               activeOpacity={0.85}
+              disabled={loading}
               onPress={handleLogin}
             >
-              <Text style={authStyles.primaryButtonText}>Masuk Sekarang</Text>
-              <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
+              {loading ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <>
+                  <Text style={authStyles.primaryButtonText}>Masuk Sekarang</Text>
+                  <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
+                </>
+              )}
             </TouchableOpacity>
 
             <View style={authStyles.dividerRow}>
@@ -180,8 +171,10 @@ export default function LoginScreen() {
 
             <View style={authStyles.footerRow}>
               <Text style={authStyles.footerText}>Belum punya akun?</Text>
-
-              <TouchableOpacity onPress={() => router.push("/register")}>
+              <TouchableOpacity
+                disabled={loading}
+                onPress={() => router.push("/register")}
+              >
                 <Text style={authStyles.footerLink}>Daftar Sekarang</Text>
               </TouchableOpacity>
             </View>

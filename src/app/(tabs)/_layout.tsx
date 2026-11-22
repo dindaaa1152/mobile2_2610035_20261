@@ -49,10 +49,7 @@ export default function TabsLayout() {
           title: "Beranda",
           tabBarLabel: "Home",
           tabBarIcon: ({ focused }) => (
-            <TabIcon
-              name={focused ? "home" : "home-outline"}
-              focused={focused}
-            />
+            <TabIcon name={focused ? "home" : "home-outline"} focused={focused} />
           ),
         }}
       />
@@ -63,10 +60,7 @@ export default function TabsLayout() {
           title: "Katalog Produk",
           tabBarLabel: "Produk",
           tabBarIcon: ({ focused }) => (
-            <TabIcon
-              name={focused ? "cube" : "cube-outline"}
-              focused={focused}
-            />
+            <TabIcon name={focused ? "cube" : "cube-outline"} focused={focused} />
           ),
         }}
       />
@@ -77,10 +71,7 @@ export default function TabsLayout() {
           title: "Transaksi",
           tabBarLabel: "Transaksi",
           tabBarIcon: ({ focused }) => (
-            <TabIcon
-              name={focused ? "cart" : "cart-outline"}
-              focused={focused}
-            />
+            <TabIcon name={focused ? "cart" : "cart-outline"} focused={focused} />
           ),
         }}
       />
@@ -105,10 +96,7 @@ export default function TabsLayout() {
           title: "Profil Pengguna",
           tabBarLabel: "Profil",
           tabBarIcon: ({ focused }) => (
-            <TabIcon
-              name={focused ? "people" : "people-outline"}
-              focused={focused}
-            />
+            <TabIcon name={focused ? "people" : "people-outline"} focused={focused} />
           ),
         }}
       />

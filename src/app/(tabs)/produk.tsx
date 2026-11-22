@@ -20,7 +20,6 @@ export default function ProdukScreen() {
           <Ionicons name="cube" size={14} color="#2563EB" />
           <Text style={tabStyles.badgeBlueText}>Inventaris Barang</Text>
         </View>
-
         <Text style={[tabStyles.sectionTitle, { marginTop: 10 }]}>
           Daftar Produk
         </Text>
@@ -32,13 +31,11 @@ export default function ProdukScreen() {
             <View style={tabStyles.iconBox}>
               <Ionicons name="cube-outline" size={20} color="#2563EB" />
             </View>
-
             <View>
               <Text style={tabStyles.listItemTitle}>{item.nama}</Text>
               <Text style={tabStyles.listItemMeta}>Stok: {item.stok}</Text>
             </View>
           </View>
-
           <Text style={tabStyles.listItemPrice}>{item.harga}</Text>
         </View>
       ))}

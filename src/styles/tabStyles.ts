@@ -66,6 +66,12 @@ export const tabStyles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 2,
   },
+  cardHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
   badgeBlue: {
     alignSelf: "flex-start",
     flexDirection: "row",
