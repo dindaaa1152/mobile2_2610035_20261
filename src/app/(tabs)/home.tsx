@@ -1,28 +1,29 @@
 import { getAuthSession, UserData } from "@/services/authService";
 import { homeStyles } from "@/styles/homeStyles";
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const [user, setUser] = useState<UserData | null>(null);
 
-  useEffect(() => {
-    getAuthSession().then((session) => {
-      if (session) setUser(session.user);
-    });
-  }, []);
+  // Muat ulang data user setiap kali tab Beranda difokuskan,
+  // sehingga perubahan dari tab Profil langsung terlihat.
+  useFocusEffect(
+    useCallback(() => {
+      getAuthSession().then((session) => {
+        if (session) setUser(session.user);
+      });
+    }, []),
+  );
 
   const handleMenuPress = (menuName: string, targetRoute?: string) => {
     if (targetRoute) {
       router.push(targetRoute as never);
     } else {
-      Alert.alert(
-        menuName,
-        `Fitur ${menuName} belum tersedia.`,
-      );
+      Alert.alert(menuName, `Fitur ${menuName} belum tersedia.`);
     }
   };
 
@@ -37,10 +38,14 @@ export default function HomeScreen() {
         <View style={homeStyles.welcomeCard}>
           <View style={homeStyles.statusBadge}>
             <Ionicons name="checkmark-circle" size={15} color="#059669" />
-            <Text style={homeStyles.statusBadgeText}>Terhubung ke Server Laravel</Text>
+            <Text style={homeStyles.statusBadgeText}>
+              Terhubung ke Server Laravel
+            </Text>
           </View>
 
-          <Text style={homeStyles.greetingTitle}>Halo, {user?.name || "Selamat Datang"}!</Text>
+          <Text style={homeStyles.greetingTitle}>
+            Halo, {user?.name || "Selamat Datang"}!
+          </Text>
           <Text style={homeStyles.greetingEmail}>
             {user?.email || "Email belum tersedia"}
           </Text>
@@ -49,7 +54,9 @@ export default function HomeScreen() {
         {/* Menu Cepat Bergaya Marketplace */}
         <View style={homeStyles.menuCard}>
           <View style={homeStyles.menuHeader}>
-            <Text style={homeStyles.menuSectionTitle}>Layanan &amp; Menu Utama</Text>
+            <Text style={homeStyles.menuSectionTitle}>
+              Layanan &amp; Menu Utama
+            </Text>
             <Text style={homeStyles.menuSectionSubtitle}>
               Pintasan cepat pengelolaan operasional minimarket
             </Text>
@@ -74,7 +81,9 @@ export default function HomeScreen() {
               activeOpacity={0.75}
               onPress={() => handleMenuPress("Pelanggan")}
             >
-              <View style={[homeStyles.menuIconWrapper, homeStyles.iconBgGreen]}>
+              <View
+                style={[homeStyles.menuIconWrapper, homeStyles.iconBgGreen]}
+              >
                 <Ionicons name="people" size={26} color="#059669" />
               </View>
               <Text style={homeStyles.menuLabel}>Pelanggan</Text>
@@ -86,7 +95,9 @@ export default function HomeScreen() {
               activeOpacity={0.75}
               onPress={() => handleMenuPress("Supplier")}
             >
-              <View style={[homeStyles.menuIconWrapper, homeStyles.iconBgAmber]}>
+              <View
+                style={[homeStyles.menuIconWrapper, homeStyles.iconBgAmber]}
+              >
                 <Ionicons name="business" size={26} color="#D97706" />
               </View>
               <Text style={homeStyles.menuLabel}>Supplier</Text>
