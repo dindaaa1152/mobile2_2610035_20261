@@ -16,6 +16,17 @@ export default function RootLayout() {
           gestureEnabled: false,
         }}
       />
+
+      {/* BARU: Layar Form Tambah/Edit Produk */}
+      <Stack.Screen
+        name="produk-form"
+        options={{
+          title: "Form Data Produk",
+          headerStyle: { backgroundColor: "#FFFFFF" },
+          headerTintColor: "#0F172A",
+          headerShadowVisible: false,
+        }}
+      />
     </Stack>
   );
 }
