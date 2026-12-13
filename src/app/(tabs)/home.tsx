@@ -79,7 +79,7 @@ export default function HomeScreen() {
             <TouchableOpacity
               style={homeStyles.menuItem}
               activeOpacity={0.75}
-              onPress={() => handleMenuPress("Pelanggan")}
+              onPress={() => handleMenuPress("Pelanggan", "/pelanggan")}
             >
               <View
                 style={[homeStyles.menuIconWrapper, homeStyles.iconBgGreen]}
@@ -93,7 +93,7 @@ export default function HomeScreen() {
             <TouchableOpacity
               style={homeStyles.menuItem}
               activeOpacity={0.75}
-              onPress={() => handleMenuPress("Supplier")}
+              onPress={() => handleMenuPress("Supplier", "/supplier")}
             >
               <View
                 style={[homeStyles.menuIconWrapper, homeStyles.iconBgAmber]}

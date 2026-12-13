@@ -16,6 +16,9 @@ export const API_ENDPOINTS = {
   KATEGORI: `${API_BASE_URL}/kategori`,
   SATUAN: `${API_BASE_URL}/satuan`,
 
+  PELANGGAN: `${API_BASE_URL}/pelanggan`,
+  SUPPLIER: `${API_BASE_URL}/supplier`,
+
   LOGOUT: `${API_BASE_URL}/logout`,
 };
 

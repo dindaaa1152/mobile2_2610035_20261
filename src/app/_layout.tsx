@@ -27,6 +27,11 @@ export default function RootLayout() {
           headerShadowVisible: false,
         }}
       />
+
+      <Stack.Screen name="pelanggan" />
+      <Stack.Screen name="pelanggan-form" />
+      <Stack.Screen name="supplier" />
+      <Stack.Screen name="supplier-form" />
     </Stack>
   );
 }
